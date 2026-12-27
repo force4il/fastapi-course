@@ -1,13 +1,13 @@
 from datetime import date
 
-from api.dependecies import PaginationId
+from src.api.dependecies import PaginationId
 from src.exceptions import (
     ObjectNotFoundException,
     RoomNotFoundException,
     check_date_to_after_date_from,
 )
-from schemas.facilities import RoomFacilityAdd
-from schemas.rooms import BaseRoom, RoomAdd, RoomPatch, RoomPatchRequest
+from src.schemas.facilities import RoomFacilityAdd
+from src.schemas.rooms import BaseRoom, RoomAdd, RoomPatch, RoomPatchRequest
 from src.services.base import BaseService
 from src.services.hotels import HotelService
 

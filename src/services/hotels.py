@@ -2,13 +2,13 @@ from datetime import date
 
 from fastapi import Query
 
-from api.dependecies import PaginationDep, PaginationId
+from src.api.dependecies import PaginationDep, PaginationId
 from src.exceptions import (
     HotelNotFoundException,
     ObjectNotFoundException,
     check_date_to_after_date_from,
 )
-from schemas.hotels import HotelAdd
+from src.schemas.hotels import HotelAdd
 from src.services.base import BaseService
 
 

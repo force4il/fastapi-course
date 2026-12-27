@@ -22,6 +22,22 @@ class ObjectAlreadyExistsException(NabronirovalException):
     detail = "Объект уже существует"
 
 
+class UserAlreadyExistsException(ObjectAlreadyExistsException):
+    detail = "Пользователь уже существует"
+
+
+class IncorrectTokenException(NabronirovalException):
+    detail = "Неверный токен"
+
+
+class EmailNotregisteredException(NabronirovalException):
+    detail = "Пользователь с таким email не зарегестрирован"
+
+
+class IncorrectPasswordException(NabronirovalException):
+    detail = "Пароль неверный"
+
+
 class RoomNotFoundException(ObjectNotFoundException):
     detail = "Такого номера не существует"
 
@@ -51,3 +67,13 @@ class HotelNotFoundHTTPException(NabronirovalHTTPException):
 class RoomNotFoundHTTPException(NabronirovalHTTPException):
     status_code = 404
     detail = "Номер не найден"
+
+
+class UserEmailAlreadyExistsHTTPException(NabronirovalHTTPException):
+    status_code = 409
+    detail = "Пользователь с такой почтой уже существует"
+
+
+class IncorrectTokenHTTPException(NabronirovalHTTPException):
+    status_code = 422
+    detail = "Неверный токен"
