@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Body
 from fastapi_cache.decorator import cache
 
-from services.facilitiies import FacilityService
+from src.services.facilitiies import FacilityService
 from src.api.dependecies import DBDep
 from src.schemas.facilities import FacilityAdd
-from src.tasks.tasks import test_task
+from src.exceptions import FacilityNotFoundException, FacilityNotFoundHTTPException
 
 router = APIRouter(prefix="/facilities", tags=["Удобства и услуги"])
 
@@ -31,6 +31,9 @@ async def add_facility(
 
 @router.delete("/{facility_id}", summary="Удаление удобства")
 async def delete_facility(facility_id: int, db: DBDep) -> dict:
-    await db.facilities.delete(id=facility_id)
-    await db.commit()
+    try:
+        await FacilityService(db).delete_facility(facility_id)
+    except FacilityNotFoundException:
+        raise FacilityNotFoundHTTPException
+
     return {"status": "OK"}

@@ -2,8 +2,8 @@ from datetime import date
 
 from sqlalchemy import select
 
-from exceptions import AllRoomsAreBookedException
-from repositories.utils import rooms_ids_for_booking
+from src.exceptions import AllRoomsAreBookedException
+from src.repositories.utils import rooms_ids_for_booking
 from src.models.bookings import BookingsOrm
 from src.repositories.base import BaseRepository
 from src.repositories.mappers.mappers import BookingDataMapper

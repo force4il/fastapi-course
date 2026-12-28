@@ -30,7 +30,7 @@ class IncorrectTokenException(NabronirovalException):
     detail = "Неверный токен"
 
 
-class EmailNotregisteredException(NabronirovalException):
+class EmailNotRegisteredException(NabronirovalException):
     detail = "Пользователь с таким email не зарегестрирован"
 
 
@@ -44,6 +44,14 @@ class RoomNotFoundException(ObjectNotFoundException):
 
 class HotelNotFoundException(ObjectNotFoundException):
     detail = "Такого отеля не существует"
+
+
+class BookingNotFoundException(ObjectNotFoundException):
+    detail = "Бронирование не найдено"
+
+
+class FacilityNotFoundException(ObjectNotFoundException):
+    detail = "Удобство не найдено"
 
 
 def check_date_to_after_date_from(date_to: date, date_from: date):
@@ -69,6 +77,11 @@ class RoomNotFoundHTTPException(NabronirovalHTTPException):
     detail = "Номер не найден"
 
 
+class BookingNotFoundHTTPException(NabronirovalHTTPException):
+    status_code = 404
+    detail = "Броинрование не найдено"
+
+
 class UserEmailAlreadyExistsHTTPException(NabronirovalHTTPException):
     status_code = 409
     detail = "Пользователь с такой почтой уже существует"
@@ -77,3 +90,28 @@ class UserEmailAlreadyExistsHTTPException(NabronirovalHTTPException):
 class IncorrectTokenHTTPException(NabronirovalHTTPException):
     status_code = 422
     detail = "Неверный токен"
+
+
+class TokenNotExistsHTTPException(NabronirovalHTTPException):
+    status_code = 401
+    detail = "Вы не предоставили токен доступа"
+
+
+class EmailNotRegisteredHTTPException(NabronirovalHTTPException):
+    status_code = 401
+    detail = "Пользователь с таким email не зарегестрирован"
+
+
+class IncorrectPasswordHTTPException(NabronirovalHTTPException):
+    status_code = 401
+    detail = "Неверный пароль"
+
+
+class AllRoomsAreBookedHTTPException(NabronirovalHTTPException):
+    status_code = 409
+    detail = "Все номера уже забронированы"
+
+
+class FacilityNotFoundHTTPException(NabronirovalHTTPException):
+    status_code = 404
+    detail = "Удобство не найдено"

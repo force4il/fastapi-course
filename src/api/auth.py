@@ -1,8 +1,15 @@
-from fastapi import APIRouter, Body, HTTPException, Response
+from fastapi import APIRouter, Body, Response
 
-from src.exceptions import ObjectAlreadyExistsException
+from src.exceptions import (
+    UserAlreadyExistsException, 
+    EmailNotRegisteredHTTPException, 
+    IncorrectPasswordHTTPException,
+    EmailNotRegisteredException,
+    IncorrectPasswordException,
+    UserEmailAlreadyExistsHTTPException
+)
 from src.api.dependecies import DBDep, UserIdDep
-from src.schemas.users import UserAdd, UserRequestAdd, UserWithHashPass
+from src.schemas.users import UserRequestAdd
 from src.services.auth import AuthService
 
 router = APIRouter(prefix="/auth", tags=["Авторизация и аутенфикация"])
@@ -35,13 +42,13 @@ async def login_user(
         }
     ),
 ) -> dict:
-    user: UserWithHashPass = await db.users.get_user_with_hashed_pass(email=data.email)
-    if user is None:
-        raise HTTPException(status_code=401, detail="Пользователь с таким email не зарегестрирован")
-    if not AuthService().verify_password(data.password, user.hashed_password):
-        raise HTTPException(status_code=401, detail="Неверный пароль")
-
-    access_token = AuthService().create_access_token({"user_id": user.id})
+    try:
+        access_token = await AuthService(db).login_user(data)
+    except EmailNotRegisteredException:
+        raise EmailNotRegisteredHTTPException
+    except IncorrectPasswordException:
+        raise IncorrectPasswordHTTPException
+    
     response.set_cookie("access_token", access_token)
 
     return {"access_token": access_token}
@@ -73,18 +80,10 @@ async def register_user(
         }
     ),
 ) -> dict:
-    hashed_password = AuthService().hash_password(data.password)
-    hashed_user_data = UserAdd(
-        email=data.email,
-        hashed_password=hashed_password,
-        first_name=data.first_name,
-        last_name=data.last_name,
-    )
     try:
-        await db.users.add(hashed_user_data)
-        await db.commit()
-    except ObjectAlreadyExistsException:
-        raise HTTPException(status_code=409, detail="Пользователь с такой почтой уже существует")
+        await AuthService(db).register_user(data)
+    except UserAlreadyExistsException:
+        raise UserEmailAlreadyExistsHTTPException
 
     return {"status": "OK"}
 
@@ -97,4 +96,4 @@ def logout_user(response: Response, user_id: UserIdDep) -> dict:
 
 @router.get("/me", summary="получение данных о текущем пользователе")
 async def get_me(db: DBDep, user_id: UserIdDep):
-    return await db.users.get_one_or_none(id=user_id)
+    return await AuthService(db).get_me(user_id)
