@@ -6,7 +6,7 @@ from src.exceptions import (
     AllRoomsAreBookedHTTPException,
     RoomNotFoundException,
     BookingNotFoundException,
-    BookingNotFoundHTTPException
+    BookingNotFoundHTTPException,
 )
 from src.api.dependecies import DBDep, UserIdDep
 from src.schemas.bookings import BookingRequest
@@ -43,5 +43,5 @@ async def delete_booking(db: DBDep, booking_id: int) -> dict:
         await BookingService(db).delete_booking(booking_id)
     except BookingNotFoundException:
         raise BookingNotFoundHTTPException
-    
+
     return {"status": "OK"}

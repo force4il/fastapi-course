@@ -3,7 +3,11 @@ from typing import Annotated
 from fastapi import Depends, Path, Query, Request
 from pydantic import BaseModel
 
-from src.exceptions import IncorrectTokenException, IncorrectTokenHTTPException, TokenNotExistsHTTPException
+from src.exceptions import (
+    IncorrectTokenException,
+    IncorrectTokenHTTPException,
+    TokenNotExistsHTTPException,
+)
 from src.database import async_session_maker
 from src.services.auth import AuthService
 from src.utils.db_manager import DBManager
@@ -12,7 +16,7 @@ from src.utils.db_manager import DBManager
 class PaginationParams(BaseModel):
     page: Annotated[int, Query(1, ge=1)]
     per_page: Annotated[int | None, Query(None, ge=1, le=30)]
- 
+
 
 PaginationDep = Annotated[PaginationParams, Depends()]
 

@@ -13,7 +13,6 @@ from src.services.base import BaseService
 
 
 class HotelService(BaseService):
-    
     async def get_filtered_by_time(
         self,
         pagination: PaginationDep,

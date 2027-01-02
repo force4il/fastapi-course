@@ -2,15 +2,10 @@ from src.services.base import BaseService
 from src.api.dependecies import UserIdDep
 from src.schemas.bookings import BookingRequest, BookingAdd, Booking
 from src.schemas.rooms import Room
-from src.exceptions import (
-    ObjectNotFoundException, 
-    RoomNotFoundException,
-    BookingNotFoundException
-)
+from src.exceptions import ObjectNotFoundException, RoomNotFoundException, BookingNotFoundException
 
 
 class BookingService(BaseService):
-
     async def get_all_bookings(self):
         return await self.db.bookings.get_all()
 
@@ -23,7 +18,9 @@ class BookingService(BaseService):
         except ObjectNotFoundException:
             raise RoomNotFoundException
 
-        booking_add_data = BookingAdd(**booking_data.model_dump(), user_id=user_id, price=room.price)
+        booking_add_data = BookingAdd(
+            **booking_data.model_dump(), user_id=user_id, price=room.price
+        )
         booking = await self.db.bookings.add_booking(booking_add_data, hotel_id=room.hotel_id)
 
         await self.db.commit()

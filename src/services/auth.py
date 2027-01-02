@@ -4,11 +4,11 @@ import jwt
 from passlib.context import CryptContext
 
 from src.exceptions import (
-    IncorrectTokenException, 
-    EmailNotRegisteredException, 
+    IncorrectTokenException,
+    EmailNotRegisteredException,
     IncorrectPasswordException,
     ObjectAlreadyExistsException,
-    UserAlreadyExistsException
+    UserAlreadyExistsException,
 )
 from src.services.base import BaseService
 from src.config import settings
@@ -41,10 +41,7 @@ class AuthService(BaseService):
         except jwt.exceptions.DecodeError:
             raise IncorrectTokenException
 
-    async def login_user(
-            self,
-            data: UserRequestAdd 
-    ) -> str:
+    async def login_user(self, data: UserRequestAdd) -> str:
         user: UserWithHashPass = await self.db.users.get_user_with_hashed_pass(email=data.email)
 
         if user is None:
@@ -56,10 +53,7 @@ class AuthService(BaseService):
 
         return access_token
 
-    async def register_user(
-            self,
-            data: UserRequestAdd 
-    ) -> None:
+    async def register_user(self, data: UserRequestAdd) -> None:
         hashed_password = self.hash_password(data.password)
         hashed_user_data = UserAdd(
             email=data.email,

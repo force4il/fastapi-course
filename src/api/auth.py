@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Body, Response
 
 from src.exceptions import (
-    UserAlreadyExistsException, 
-    EmailNotRegisteredHTTPException, 
+    UserAlreadyExistsException,
+    EmailNotRegisteredHTTPException,
     IncorrectPasswordHTTPException,
     EmailNotRegisteredException,
     IncorrectPasswordException,
-    UserEmailAlreadyExistsHTTPException
+    UserEmailAlreadyExistsHTTPException,
 )
 from src.api.dependecies import DBDep, UserIdDep
 from src.schemas.users import UserRequestAdd
@@ -48,7 +48,7 @@ async def login_user(
         raise EmailNotRegisteredHTTPException
     except IncorrectPasswordException:
         raise IncorrectPasswordHTTPException
-    
+
     response.set_cookie("access_token", access_token)
 
     return {"access_token": access_token}
